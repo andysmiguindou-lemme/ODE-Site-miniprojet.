@@ -6,150 +6,450 @@
 <title>GAME SPACE - Vous achetez bien plus qu'un jeu !</title>
 
 <style>
-:root{
+:root {
     --bg:#0b1020;
     --card:#141a32;
     --blue:#00d4ff;
     --purple:#8a2be2;
     --white:#ffffff;
+    --muted:#aab3cc;
+    --green:#25D366;
 }
 
-*{
+* {
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Segoe UI,sans-serif;
+    font-family:Segoe UI,Arial,sans-serif;
 }
 
-body{
+html { scroll-behavior:smooth; }
+
+body {
     background:var(--bg);
     color:var(--white);
 }
 
-header{
+button { font:inherit; }
+
+header {
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:20px 8%;
+    padding:18px 7%;
     background:#08101f;
     position:sticky;
     top:0;
     z-index:100;
+    gap:20px;
+    flex-wrap:wrap;
+    border-bottom:1px solid #202b48;
 }
 
-.logo{
-    font-size:2rem;
+.logo {
+    font-size:1.8rem;
     font-weight:bold;
     background:linear-gradient(90deg,var(--blue),var(--purple));
     -webkit-background-clip:text;
     -webkit-text-fill-color:transparent;
 }
 
-nav a{
-    color:white;
-    text-decoration:none;
-    margin-left:20px;
+nav {
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    align-items:center;
 }
 
-.hero{
-    min-height:85vh;
+nav a {
+    color:white;
+    text-decoration:none;
+    font-size:.95rem;
+}
+
+nav a:hover { color:var(--blue); }
+
+.cart-header {
+    background:linear-gradient(90deg,var(--blue),var(--purple));
+    color:white;
+    border:0;
+    padding:11px 17px;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.hero {
+    min-height:75vh;
     display:flex;
     justify-content:center;
     align-items:center;
     text-align:center;
-    padding:40px;
+    padding:50px 20px;
     background:
     radial-gradient(circle at center,
-    rgba(138,43,226,.25),
-    transparent 50%);
+    rgba(138,43,226,.3),
+    transparent 55%);
 }
 
-.hero-content h1{
-    font-size:4rem;
+.hero-content h1 {
+    font-size:clamp(2.8rem,7vw,5rem);
     margin-bottom:20px;
+    background:linear-gradient(90deg,var(--blue),var(--purple));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
 }
 
-.hero-content p{
+.hero-content p {
     font-size:1.3rem;
+    color:var(--muted);
     margin-bottom:30px;
 }
 
-.btn{
-    padding:15px 30px;
+.btn {
+    padding:13px 25px;
     border:none;
     border-radius:30px;
     cursor:pointer;
     font-weight:bold;
-    color:white;
-    margin:10px;
+    margin:7px;
+    transition:.2s;
 }
 
-.primary{
+.btn:hover { transform:translateY(-2px); }
+
+.primary {
     background:linear-gradient(90deg,var(--blue),var(--purple));
+    color:white;
 }
 
-.secondary{
-    background:#222;
+.secondary {
+    background:#252d45;
+    color:white;
+    border:1px solid #48516c;
 }
 
-section{
-    padding:80px 8%;
-}
+section { padding:75px 7%; }
 
-.section-title{
+.section-title {
     text-align:center;
+    margin-bottom:15px;
+    font-size:clamp(1.8rem,4vw,2.5rem);
+}
+
+.section-subtitle {
+    text-align:center;
+    color:var(--muted);
     margin-bottom:40px;
-    font-size:2.5rem;
 }
 
-.grid{
+.grid {
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:25px;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:22px;
 }
 
-.card{
+.card {
     background:var(--card);
-    border-radius:15px;
-    padding:30px;
+    border:1px solid #222c49;
+    border-radius:16px;
+    padding:25px;
     text-align:center;
-    transition:.3s;
+    transition:.25s;
 }
 
-.card:hover{
+.card:hover {
     transform:translateY(-5px);
-    box-shadow:0 0 20px rgba(0,212,255,.4);
+    box-shadow:0 0 20px rgba(0,212,255,.2);
+    border-color:var(--blue);
 }
 
-.price{
+.category-card {
+    cursor:pointer;
+    color:white;
+    width:100%;
+    min-height:125px;
+    font-size:1.15rem;
+    font-weight:bold;
+}
+
+.category-card span {
+    display:block;
+    font-size:2.5rem;
+    margin-bottom:12px;
+}
+
+.product-card {
+    padding:0;
+    overflow:hidden;
+    text-align:left;
+}
+
+.product-image {
+    width:100%;
+    height:190px;
+    display:block;
+    object-fit:cover;
+    background:#202b48;
+}
+
+.product-info { padding:20px; }
+
+.product-info h3 { margin-bottom:8px; }
+
+.product-info p {
+    color:var(--muted);
+    font-size:.9rem;
+    line-height:1.5;
+}
+
+.price {
     color:var(--blue);
     font-weight:bold;
-    font-size:1.2rem;
-    margin-top:10px;
+    font-size:1.25rem;
+    margin:13px 0;
 }
 
-.contact{
-    text-align:center;
-    line-height:2;
+.product-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
 }
 
-footer{
-    background:#060b16;
+.product-actions button {
+    flex:1;
+    min-width:100px;
+    margin:0;
+    padding:10px;
+    font-size:.85rem;
+}
+
+.promo-label {
+    display:inline-block;
+    background:#8a2be2;
+    padding:5px 10px;
+    border-radius:15px;
+    font-size:.75rem;
+    margin-bottom:10px;
+}
+
+.filter-bar {
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.filter-btn {
+    border:1px solid #39435e;
+    color:white;
+    background:#141a32;
+    padding:9px 16px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background:var(--blue);
+    color:#07101c;
+    border-color:var(--blue);
+}
+
+.search-box {
+    display:block;
+    width:min(450px,100%);
+    margin:0 auto 25px;
+    padding:13px 17px;
+    border:1px solid #39435e;
+    border-radius:25px;
+    background:#141a32;
+    color:white;
+    outline:none;
+}
+
+.empty-message {
+    color:var(--muted);
     text-align:center;
     padding:30px;
+    grid-column:1/-1;
 }
 
-.whatsapp-btn{
+.cart-section {
+    background:#10182d;
+}
+
+.cart-list {
+    max-width:850px;
+    margin:auto;
+}
+
+.cart-item {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    background:var(--card);
+    border:1px solid #293653;
+    padding:17px;
+    border-radius:12px;
+    margin-bottom:12px;
+    flex-wrap:wrap;
+}
+
+.cart-item p {
+    color:var(--muted);
+    font-size:.9rem;
+    margin-top:5px;
+}
+
+.quantity-controls {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.quantity-controls button {
+    width:30px;
+    height:30px;
+    border:0;
+    border-radius:50%;
+    background:#293653;
+    color:white;
+    cursor:pointer;
+}
+
+.remove-btn {
+    background:#6b2437 !important;
+}
+
+.cart-total {
+    max-width:850px;
+    margin:25px auto;
+    padding:22px;
+    background:#18233e;
+    border-radius:14px;
+    text-align:right;
+    font-size:1.2rem;
+}
+
+.cart-total strong {
+    color:var(--blue);
+    font-size:1.5rem;
+}
+
+.checkout-btn {
+    display:block;
+    margin:20px auto 0;
+}
+
+.benefits .card { line-height:1.8; }
+
+.contact {
+    text-align:center;
+    line-height:2;
+    color:var(--muted);
+}
+
+footer {
+    background:#060b16;
+    text-align:center;
+    padding:30px 15px;
+    color:var(--muted);
+}
+
+.whatsapp-btn {
     position:fixed;
     right:20px;
     bottom:20px;
-    background:#25D366;
+    background:var(--green);
     color:white;
-    padding:18px;
+    padding:16px;
     border-radius:50%;
     text-decoration:none;
-    font-size:24px;
+    font-size:23px;
+    z-index:90;
     box-shadow:0 0 15px rgba(0,0,0,.3);
+}
+
+.modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:200;
+    background:rgba(0,0,0,.8);
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+}
+
+.modal.open { display:flex; }
+
+.modal-content {
+    background:#141a32;
+    border:1px solid #39435e;
+    border-radius:18px;
+    width:min(550px,100%);
+    max-height:90vh;
+    overflow-y:auto;
+    padding:25px;
+    position:relative;
+}
+
+.close-modal {
+    position:absolute;
+    right:17px;
+    top:12px;
+    border:0;
+    background:transparent;
+    color:white;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.modal-content h2 { margin:10px 35px 20px 0; }
+
+.modal-content p {
+    color:var(--muted);
+    line-height:1.6;
+    margin:10px 0;
+}
+
+.payment-option {
+    display:block;
+    padding:14px;
+    border:1px solid #39435e;
+    border-radius:10px;
+    margin:12px 0;
+    cursor:pointer;
+}
+
+.payment-option input { margin-right:9px; }
+
+.demo-warning {
+    background:#332b16;
+    border:1px solid #8c6d25;
+    color:#ffe39a;
+    padding:13px;
+    border-radius:10px;
+    font-size:.9rem;
+    margin:15px 0;
+    line-height:1.5;
+}
+
+.success-message {
+    color:#65e6a1 !important;
+    text-align:center;
+    font-weight:bold;
+}
+
+@media(max-width:700px) {
+    header { justify-content:center; }
+    nav { justify-content:center; }
+    nav a { margin:3px; font-size:.85rem; }
+    section { padding:55px 5%; }
+    .hero { min-height:65vh; }
 }
 </style>
 </head>
@@ -158,138 +458,551 @@ footer{
 
 <header>
     <div class="logo">GAME SPACE</div>
+
     <nav>
+        <a href="#accueil">Accueil</a>
         <a href="#boutique">Boutique</a>
         <a href="#promotions">Promotions</a>
+        <a href="#panier">Panier</a>
         <a href="#livraison">Livraison</a>
         <a href="#contact">Contact</a>
     </nav>
+
+    <button class="cart-header" onclick="goToCart()">
+        🛒 Panier (<span id="cart-count">0</span>)
+    </button>
 </header>
 
-<section class="hero">
+<section class="hero" id="accueil">
     <div class="hero-content">
         <h1>GAME SPACE</h1>
         <p>Vous achetez bien plus qu'un jeu !</p>
 
-        <button class="btn primary" onclick="scrollToSection('boutique')">
-            Acheter maintenant
+        <button class="btn primary" onclick="goToShop()">
+            Découvrir la boutique
         </button>
 
-        <button class="btn secondary" onclick="scrollToSection('contact')">
+        <button class="btn secondary" onclick="goToContact()">
             Nous contacter
         </button>
     </div>
 </section>
 
 <section id="boutique">
-    <h2 class="section-title">Nos Univers</h2>
+    <h2 class="section-title">Explorez nos univers</h2>
+    <p class="section-subtitle">
+        Choisissez votre plateforme pour découvrir notre catalogue.
+    </p>
 
     <div class="grid">
-        <div class="card">🎮 PS5</div>
-        <div class="card">🎮 Xbox</div>
-        <div class="card">🎮 Nintendo Switch</div>
-        <div class="card">💻 PC Gaming</div>
-        <div class="card">🕹️ Rétro Gaming</div>
-        <div class="card">🎧 Accessoires</div>
+        <button class="card category-card" onclick="filterCategory('PS5')">
+            <span>🎮</span> PlayStation 5
+        </button>
+
+        <button class="card category-card" onclick="filterCategory('Xbox')">
+            <span>🟢</span> Xbox
+        </button>
+
+        <button class="card category-card" onclick="filterCategory('Nintendo Switch')">
+            <span>🕹️</span> Nintendo Switch
+        </button>
+
+        <button class="card category-card" onclick="filterCategory('PC')">
+            <span>💻</span> PC Gaming
+        </button>
+
+        <button class="card category-card" onclick="filterCategory('Rétro Gaming')">
+            <span>👾</span> Rétro Gaming
+        </button>
+
+        <button class="card category-card" onclick="filterCategory('Accessoires')">
+            <span>🎧</span> Accessoires
+        </button>
     </div>
+</section>
+
+<section id="catalogue">
+    <h2 class="section-title">Notre catalogue</h2>
+    <p class="section-subtitle">
+        Découvrez nos produits et ajoutez vos jeux préférés au panier.
+    </p>
+
+    <input
+        class="search-box"
+        id="search"
+        type="search"
+        placeholder="Rechercher un jeu ou un produit..."
+        oninput="renderProducts()"
+    >
+
+    <div class="filter-bar" id="filters">
+        <button class="filter-btn active" onclick="filterCategory('Tous')">Tous</button>
+        <button class="filter-btn" onclick="filterCategory('PS5')">PS5</button>
+        <button class="filter-btn" onclick="filterCategory('Xbox')">Xbox</button>
+        <button class="filter-btn" onclick="filterCategory('Nintendo Switch')">Switch</button>
+        <button class="filter-btn" onclick="filterCategory('PC')">PC</button>
+        <button class="filter-btn" onclick="filterCategory('Rétro Gaming')">Rétro</button>
+        <button class="filter-btn" onclick="filterCategory('Accessoires')">Accessoires</button>
+    </div>
+
+    <div class="grid" id="product-grid"></div>
 </section>
 
 <section id="promotions">
-    <h2 class="section-title">Promotions du Moment</h2>
+    <h2 class="section-title">Promotions du moment</h2>
+    <p class="section-subtitle">
+        Quelques offres à découvrir chez GAME SPACE.
+    </p>
+    <div class="grid" id="promo-grid"></div>
+</section>
+
+<section class="benefits">
+    <h2 class="section-title">Pourquoi choisir GAME SPACE ?</h2>
+    <p class="section-subtitle">Une expérience gaming pensée pour les passionnés.</p>
 
     <div class="grid">
-
-        <div class="card">
-            <h3>EA Sports FC</h3>
-            <p>Version PS5</p>
-            <div class="price">649 DH</div>
-        </div>
-
-        <div class="card">
-            <h3>Call Of Duty</h3>
-            <p>Édition Standard</p>
-            <div class="price">699 DH</div>
-        </div>
-
-        <div class="card">
-            <h3>GTA VI</h3>
-            <p>Précommande</p>
-            <div class="price">Réservez maintenant</div>
-        </div>
-
+        <div class="card">✅<br><strong>Produits garantis</strong><br>Une sélection de produits de qualité.</div>
+        <div class="card">🚚<br><strong>Livraison rapide</strong><br>Livraison dans plusieurs villes du Maroc.</div>
+        <div class="card">💳<br><strong>Plusieurs modes de paiement</strong><br>Des options adaptées aux clients.</div>
+        <div class="card">🎧<br><strong>Service client</strong><br>Une équipe à votre écoute.</div>
     </div>
 </section>
 
-<section>
-    <h2 class="section-title">Pourquoi choisir GAME SPACE ?</h2>
+<section id="panier" class="cart-section">
+    <h2 class="section-title">Votre panier</h2>
+    <p class="section-subtitle">Retrouvez ici les produits que vous avez sélectionnés.</p>
 
-    <div class="grid">
+    <div class="cart-list" id="cart-items"></div>
 
-        <div class="card">
-            ✅ Produits garantis
-        </div>
-
-        <div class="card">
-            ✅ Livraison rapide
-        </div>
-
-        <div class="card">
-            ✅ Paiement à la livraison
-        </div>
-
-        <div class="card">
-            ✅ Service client réactif
-        </div>
-
+    <div class="cart-total">
+        Total : <strong id="cart-total">0 DH</strong>
+        <button class="btn primary checkout-btn" onclick="openCheckout()">
+            Passer à la simulation de commande
+        </button>
     </div>
 </section>
 
 <section id="livraison">
     <h2 class="section-title">Livraison</h2>
-
+    <p class="section-subtitle">GAME SPACE au plus près des joueurs marocains.</p>
     <div class="contact">
-        Casablanca<br>
-        Rabat<br>
-        Marrakech<br>
-        Tanger<br>
-        Et partout au Maroc 🇲🇦
+        📍 Casablanca<br>
+        📍 Rabat<br>
+        📍 Marrakech<br>
+        📍 Tanger<br>
+        🇲🇦 Et partout au Maroc
     </div>
 </section>
 
 <section id="contact">
-    <h2 class="section-title">Contact</h2>
-
+    <h2 class="section-title">Contactez-nous</h2>
     <div class="contact">
-
         📍 Sidi Maârouf<br>
         Rond-point Al Mostakbal<br>
         Casablanca<br><br>
-
         📞 +212 631 16 52 27<br>
-
         📧 andysmiguindou@gmail.com<br>
-
-        🌐 gamespace.ma
-
+        🌐 Game Space
+        <br><br>
+        <a href="https://wa.me/212631165227" target="_blank" class="btn primary">
+            Nous contacter sur WhatsApp
+        </a>
     </div>
 </section>
 
 <footer>
     © 2026 GAME SPACE - Tous droits réservés
+    <br><br>
+    Site de démonstration réalisé dans le cadre d'un projet scolaire.
 </footer>
 
 <a class="whatsapp-btn"
    href="https://wa.me/212631165227"
-   target="_blank">
+   target="_blank"
+   aria-label="Contacter GAME SPACE sur WhatsApp">
    💬
 </a>
 
+<!-- Fenêtre de détails produit -->
+<div class="modal" id="product-modal" onclick="closeOnBackdrop(event,'product-modal')">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModal('product-modal')">×</button>
+        <div id="product-details"></div>
+    </div>
+</div>
+
+<!-- Fenêtre de paiement simulé -->
+<div class="modal" id="checkout-modal" onclick="closeOnBackdrop(event,'checkout-modal')">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModal('checkout-modal')">×</button>
+
+        <h2>Simulation de commande</h2>
+        <p>Choisissez un mode de paiement pour découvrir le parcours de commande.</p>
+
+        <div class="demo-warning">
+            ⚠️ Démonstration uniquement : aucun paiement ne sera effectué.
+            Aucune donnée bancaire ou personnelle ne vous sera demandée.
+        </div>
+
+        <label class="payment-option">
+            <input type="radio" name="payment" value="Paiement à la livraison" checked>
+            💵 Paiement à la livraison
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="payment" value="Carte bancaire (simulation)">
+            💳 Carte bancaire (simulation uniquement)
+        </label>
+
+        <div id="checkout-summary"></div>
+
+        <button class="btn primary" style="width:100%" onclick="finishDemo()">
+            Confirmer la simulation
+        </button>
+
+        <div id="checkout-result"></div>
+    </div>
+</div>
+
 <script>
-function scrollToSection(id){
-    document.getElementById(id).scrollIntoView({
-        behavior:"smooth"
-    });
+// Catalogue de démonstration
+const products = [
+    {
+        id:1, name:"EA Sports FC 25", category:"PS5",
+        price:649, description:"Vivez une expérience de football immersive avec vos équipes et joueurs préférés.",
+        emoji:"⚽", colors:["#087d59","#052c3a"], promo:true
+    },
+    {
+        id:2, name:"Call of Duty", category:"PS5",
+        price:699, description:"Plongez dans une expérience de tir intense et profitez de différents modes de jeu.",
+        emoji:"🎯", colors:["#8b5a27","#201a15"], promo:true
+    },
+    {
+        id:3, name:"GTA VI", category:"PS5",
+        price:799, description:"Découvrez le prochain grand épisode de la célèbre franchise Grand Theft Auto. Prix indicatif de démonstration.",
+        emoji:"🚘", colors:["#a14e8b","#292044"], promo:true
+    },
+    {
+        id:4, name:"Spider-Man 2", category:"PS5",
+        price:599, description:"Explorez New York et incarnez les héros de l'univers Spider-Man.",
+        emoji:"🕷️", colors:["#a51d30","#172344"]
+    },
+    {
+        id:5, name:"God of War Ragnarök", category:"PS5",
+        price:549, description:"Une aventure épique dans les royaumes de la mythologie nordique.",
+        emoji:"⚔️", colors:["#456d83","#172536"]
+    },
+    {
+        id:6, name:"Forza Horizon 5", category:"Xbox",
+        price:499, description:"Prenez le volant et explorez un immense monde ouvert automobile.",
+        emoji:"🏎️", colors:["#168c89","#142c43"]
+    },
+    {
+        id:7, name:"Halo Infinite", category:"Xbox",
+        price:449, description:"Retrouvez l'univers de science-fiction et les aventures du Master Chief.",
+        emoji:"🚀", colors:["#567b42","#1d2a25"]
+    },
+    {
+        id:8, name:"Mortal Kombat 1", category:"Xbox",
+        price:499, description:"Des combats spectaculaires et des personnages emblématiques.",
+        emoji:"🥊", colors:["#9c4927","#2b1722"]
+    },
+    {
+        id:9, name:"Mario Kart 8 Deluxe", category:"Nintendo Switch",
+        price:449, description:"Participez à des courses amusantes avec les personnages Nintendo.",
+        emoji:"🍄", colors:["#e66a27","#42306b"]
+    },
+    {
+        id:10, name:"The Legend of Zelda", category:"Nintendo Switch",
+        price:499, description:"Explorez un monde fantastique rempli d'aventures et de découvertes.",
+        emoji:"🗡️", colors:["#8e9c54","#283b39"]
+    },
+    {
+        id:11, name:"Super Smash Bros Ultimate", category:"Nintendo Switch",
+        price:479, description:"Retrouvez les grands personnages Nintendo dans des combats dynamiques.",
+        emoji:"⭐", colors:["#b04b36","#3b2449"]
+    },
+    {
+        id:12, name:"Cyberpunk 2077", category:"PC",
+        price:399, description:"Explorez une métropole futuriste dans ce jeu de rôle en monde ouvert.",
+        emoji:"🌆", colors:["#d49d29","#352047"]
+    },
+    {
+        id:13, name:"Minecraft", category:"PC",
+        price:249, description:"Construisez, explorez et laissez libre cours à votre imagination.",
+        emoji:"⛏️", colors:["#538b49","#263c37"]
+    },
+    {
+        id:14, name:"Red Dead Redemption 2", category:"PC",
+        price:399, description:"Une grande aventure dans l'univers du Far West.",
+        emoji:"🤠", colors:["#9d572f","#34221c"]
+    },
+    {
+        id:15, name:"Pack rétro arcade", category:"Rétro Gaming",
+        price:299, description:"Retrouvez le plaisir des jeux d'arcade classiques.",
+        emoji:"👾", colors:["#713eb0","#172b4c"]
+    },
+    {
+        id:16, name:"Console rétro portable", category:"Rétro Gaming",
+        price:599, description:"Une console portable pour redécouvrir les jeux classiques.",
+        emoji:"🕹️", colors:["#4279a0","#252c48"]
+    },
+    {
+        id:17, name:"Manette sans fil", category:"Accessoires",
+        price:299, description:"Une manette confortable pour vos sessions de jeu.",
+        emoji:"🎮", colors:["#356a91","#1c2943"]
+    },
+    {
+        id:18, name:"Casque Gaming", category:"Accessoires",
+        price:349, description:"Un casque conçu pour profiter pleinement de l'ambiance sonore.",
+        emoji:"🎧", colors:["#7a4ca4","#20233d"]
+    },
+    {
+        id:19, name:"Clavier Gaming RGB", category:"Accessoires",
+        price:399, description:"Un clavier gaming avec éclairage RGB pour votre setup.",
+        emoji:"⌨️", colors:["#347f8d","#18283d"]
+    }
+];
+
+let selectedCategory = "Tous";
+let cart = [];
+
+// Création d'une illustration intégrée au site.
+// Les visuels sont illustratifs et ne sont pas les jaquettes officielles.
+function createCover(product) {
+    const [c1,c2] = product.colors;
+    const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="600" height="380">
+        <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${c1}"/>
+                <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+        </defs>
+        <rect width="600" height="380" fill="url(#g)"/>
+        <circle cx="490" cy="60" r="130" fill="#ffffff" opacity=".08"/>
+        <circle cx="70" cy="330" r="170" fill="#ffffff" opacity=".06"/>
+        <text x="300" y="160" text-anchor="middle" font-size="100">${product.emoji}</text>
+        <text x="300" y="250" text-anchor="middle" font-size="34"
+              font-family="Arial" font-weight="bold" fill="white">${product.name.replace(/&/g,"&amp;")}</text>
+        <text x="300" y="295" text-anchor="middle" font-size="19"
+              font-family="Arial" fill="#ffffff">GAME SPACE</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
+
+function renderProducts() {
+    const grid = document.getElementById("product-grid");
+    const search = document.getElementById("search").value.toLowerCase();
+
+    const filtered = products.filter(p => {
+        const categoryMatch = selectedCategory === "Tous" || p.category === selectedCategory;
+        const searchMatch = p.name.toLowerCase().includes(search) ||
+                            p.category.toLowerCase().includes(search);
+        return categoryMatch && searchMatch;
+    });
+
+    if (!filtered.length) {
+        grid.innerHTML = '<p class="empty-message">Aucun produit trouvé.</p>';
+        return;
+    }
+
+    grid.innerHTML = filtered.map(p => `
+        <article class="card product-card">
+            <img class="product-image" src="${createCover(p)}" alt="Illustration de ${p.name}">
+            <div class="product-info">
+                <h3>${p.name}</h3>
+                <p>${p.category}</p>
+                <div class="price">${p.price} DH</div>
+                <div class="product-actions">
+                    <button class="btn secondary" onclick="showDetails(${p.id})">Détails</button>
+                    <button class="btn primary" onclick="addToCart(${p.id})">Ajouter</button>
+                </div>
+            </div>
+        </article>
+    `).join("");
+}
+
+function filterCategory(category) {
+    selectedCategory = category;
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle(
+            "active",
+            btn.textContent.trim().toLowerCase() ===
+            (category === "Nintendo Switch" ? "switch" :
+             category === "Rétro Gaming" ? "rétro" :
+             category.toLowerCase())
+        );
+    });
+
+    document.getElementById("search").value = "";
+    renderProducts();
+
+    document.getElementById("catalogue").scrollIntoView({behavior:"smooth"});
+}
+
+function renderPromotions() {
+    const promoProducts = products.filter(p => p.promo);
+
+    document.getElementById("promo-grid").innerHTML = promoProducts.map(p => `
+        <article class="card product-card">
+            <img class="product-image" src="${createCover(p)}" alt="Illustration de ${p.name}">
+            <div class="product-info">
+                <span class="promo-label">À découvrir</span>
+                <h3>${p.name}</h3>
+                <p>${p.category} - Offre de démonstration</p>
+                <div class="price">${p.price} DH</div>
+                <button class="btn primary" style="width:100%"
+                    onclick="showDetails(${p.id})">Voir le produit</button>
+            </div>
+        </article>
+    `).join("");
+}
+
+function showDetails(id) {
+    const p = products.find(item => item.id === id);
+    if (!p) return;
+
+    document.getElementById("product-details").innerHTML = `
+        <img class="product-image" style="border-radius:12px;margin-bottom:20px"
+             src="${createCover(p)}" alt="Illustration de ${p.name}">
+        <h2>${p.name}</h2>
+        <p><strong>Plateforme :</strong> ${p.category}</p>
+        <p>${p.description}</p>
+        <div class="price">${p.price} DH</div>
+        <button class="btn primary" style="width:100%"
+            onclick="addToCart(${p.id});closeModal('product-modal')">
+            Ajouter au panier
+        </button>
+    `;
+
+    openModal("product-modal");
+}
+
+function addToCart(id) {
+    const p = products.find(item => item.id === id);
+    if (!p) return;
+
+    const existing = cart.find(item => item.id === id);
+
+    if (existing) existing.quantity++;
+    else cart.push({...p, quantity:1});
+
+    renderCart();
+    alert(p.name + " a été ajouté au panier.");
+}
+
+function changeQuantity(id, amount) {
+    const item = cart.find(p => p.id === id);
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        cart = cart.filter(p => p.id !== id);
+    }
+
+    renderCart();
+}
+
+function removeFromCart(id) {
+    cart = cart.filter(p => p.id !== id);
+    renderCart();
+}
+
+function renderCart() {
+    const container = document.getElementById("cart-items");
+    const count = cart.reduce((sum,p) => sum + p.quantity,0);
+    const total = cart.reduce((sum,p) => sum + p.price*p.quantity,0);
+
+    document.getElementById("cart-count").textContent = count;
+    document.getElementById("cart-total").textContent = total.toLocaleString("fr-FR") + " DH";
+
+    if (!cart.length) {
+        container.innerHTML = '<p class="empty-message">Votre panier est actuellement vide.</p>';
+        return;
+    }
+
+    container.innerHTML = cart.map(p => `
+        <div class="cart-item">
+            <div>
+                <strong>${p.name}</strong>
+                <p>${p.price} DH l'unité</p>
+            </div>
+
+            <div class="quantity-controls">
+                <button onclick="changeQuantity(${p.id},-1)">−</button>
+                <strong>${p.quantity}</strong>
+                <button onclick="changeQuantity(${p.id},1)">+</button>
+                <button class="remove-btn" onclick="removeFromCart(${p.id})">×</button>
+            </div>
+
+            <strong>${(p.price*p.quantity).toLocaleString("fr-FR")} DH</strong>
+        </div>
+    `).join("");
+}
+
+function goToShop() {
+    document.getElementById("boutique").scrollIntoView({behavior:"smooth"});
+}
+
+function goToCart() {
+    document.getElementById("panier").scrollIntoView({behavior:"smooth"});
+}
+
+function goToContact() {
+    document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+}
+
+function openModal(id) {
+    document.getElementById(id).classList.add("open");
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+}
+
+function closeOnBackdrop(event,id) {
+    if (event.target.id === id) closeModal(id);
+}
+
+function openCheckout() {
+    if (!cart.length) {
+        alert("Votre panier est vide. Ajoutez d'abord un produit.");
+        return;
+    }
+
+    const total = cart.reduce((sum,p) => sum + p.price*p.quantity,0);
+
+    document.getElementById("checkout-summary").innerHTML = `
+        <p><strong>Nombre d'articles :</strong>
+        ${cart.reduce((sum,p) => sum+p.quantity,0)}</p>
+        <p><strong>Total de démonstration :</strong>
+        <span style="color:var(--blue);font-weight:bold">${total.toLocaleString("fr-FR")} DH</span></p>
+    `;
+
+    document.getElementById("checkout-result").innerHTML = "";
+    openModal("checkout-modal");
+}
+
+function finishDemo() {
+    const payment = document.querySelector('input[name="payment"]:checked').value;
+
+    document.getElementById("checkout-result").innerHTML = `
+        <div class="demo-warning">
+            Mode sélectionné : ${payment}<br>
+            Ceci est une simulation scolaire. Aucune commande réelle n'a été passée.
+            Aucun paiement n'a été effectué.
+        </div>
+        <p class="success-message">✓ Simulation terminée avec succès !</p>
+    `;
+}
+
+// Initialisation
+renderProducts();
+renderPromotions();
+renderCart();
 </script>
 
 </body>
