@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAME SPACE - Vous achetez bien plus qu'un jeu !</title>
+
+<style>
+:root{
+    --bg:#0b1020;
+    --card:#141a32;
+    --blue:#00d4ff;
+    --purple:#8a2be2;
+    --white:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--white);
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:#08101f;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:2rem;
+    font-weight:bold;
+    background:linear-gradient(90deg,var(--blue),var(--purple));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.hero{
+    min-height:85vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+    background:
+    radial-gradient(circle at center,
+    rgba(138,43,226,.25),
+    transparent 50%);
+}
+
+.hero-content h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:1.3rem;
+    margin-bottom:30px;
+}
+
+.btn{
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:bold;
+    color:white;
+    margin:10px;
+}
+
+.primary{
+    background:linear-gradient(90deg,var(--blue),var(--purple));
+}
+
+.secondary{
+    background:#222;
+}
+
+section{
+    padding:80px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:2.5rem;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:var(--card);
+    border-radius:15px;
+    padding:30px;
+    text-align:center;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 20px rgba(0,212,255,.4);
+}
+
+.price{
+    color:var(--blue);
+    font-weight:bold;
+    font-size:1.2rem;
+    margin-top:10px;
+}
+
+.contact{
+    text-align:center;
+    line-height:2;
+}
+
+footer{
+    background:#060b16;
+    text-align:center;
+    padding:30px;
+}
+
+.whatsapp-btn{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:#25D366;
+    color:white;
+    padding:18px;
+    border-radius:50%;
+    text-decoration:none;
+    font-size:24px;
+    box-shadow:0 0 15px rgba(0,0,0,.3);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GAME SPACE</div>
+    <nav>
+        <a href="#boutique">Boutique</a>
+        <a href="#promotions">Promotions</a>
+        <a href="#livraison">Livraison</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>GAME SPACE</h1>
+        <p>Vous achetez bien plus qu'un jeu !</p>
+
+        <button class="btn primary" onclick="scrollToSection('boutique')">
+            Acheter maintenant
+        </button>
+
+        <button class="btn secondary" onclick="scrollToSection('contact')">
+            Nous contacter
+        </button>
+    </div>
+</section>
+
+<section id="boutique">
+    <h2 class="section-title">Nos Univers</h2>
+
+    <div class="grid">
+        <div class="card">🎮 PS5</div>
+        <div class="card">🎮 Xbox</div>
+        <div class="card">🎮 Nintendo Switch</div>
+        <div class="card">💻 PC Gaming</div>
+        <div class="card">🕹️ Rétro Gaming</div>
+        <div class="card">🎧 Accessoires</div>
+    </div>
+</section>
+
+<section id="promotions">
+    <h2 class="section-title">Promotions du Moment</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>EA Sports FC</h3>
+            <p>Version PS5</p>
+            <div class="price">649 DH</div>
+        </div>
+
+        <div class="card">
+            <h3>Call Of Duty</h3>
+            <p>Édition Standard</p>
+            <div class="price">699 DH</div>
+        </div>
+
+        <div class="card">
+            <h3>GTA VI</h3>
+            <p>Précommande</p>
+            <div class="price">Réservez maintenant</div>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Pourquoi choisir GAME SPACE ?</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            ✅ Produits garantis
+        </div>
+
+        <div class="card">
+            ✅ Livraison rapide
+        </div>
+
+        <div class="card">
+            ✅ Paiement à la livraison
+        </div>
+
+        <div class="card">
+            ✅ Service client réactif
+        </div>
+
+    </div>
+</section>
+
+<section id="livraison">
+    <h2 class="section-title">Livraison</h2>
+
+    <div class="contact">
+        Casablanca<br>
+        Rabat<br>
+        Marrakech<br>
+        Tanger<br>
+        Et partout au Maroc 🇲🇦
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Contact</h2>
+
+    <div class="contact">
+
+        📍 Sidi Maârouf<br>
+        Rond-point Al Mostakbal<br>
+        Casablanca<br><br>
+
+        📞 +212 631 16 52 27<br>
+
+        📧 andysmiguindou@gmail.com<br>
+
+        🌐 gamespace.ma
+
+    </div>
+</section>
+
+<footer>
+    © 2026 GAME SPACE - Tous droits réservés
+</footer>
+
+<a class="whatsapp-btn"
+   href="https://wa.me/212631165227"
+   target="_blank">
+   💬
+</a>
+
+<script>
+function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({
+        behavior:"smooth"
+    });
+}
+</script>
+
+</body>
+</html>
